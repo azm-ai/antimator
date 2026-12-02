@@ -1,0 +1,15 @@
+{
+  "name": "antimator-project",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "gsap": "3.12.5",
+    "playwright": "1.48.2",
+    "@fontsource/playfair-display": "5.1.0",
+    "@fontsource/inter": "5.1.0",
+    "@fontsource/poppins": "5.1.0",
+    "@fontsource/cinzel": "5.1.0",
+    "@fontsource/cormorant-garamond": "5.1.0",
+    "@fontsource/space-grotesk": "5.1.0"
+  }
+}

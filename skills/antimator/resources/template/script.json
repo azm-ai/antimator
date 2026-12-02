@@ -1,0 +1,15 @@
+{
+  "title": "Demo: AI kya hai",
+  "language": "roman-ur",
+  "tone": "inspirational, warm",
+  "pace": "medium-slow",
+  "voice": "Charon",
+  "persona": "warm, confident young Pakistani narrator",
+  "scenes": [
+    {"id": "hook",  "say": "Kya aap jaante hain? Aaj har kaam mein AI hai.", "show": "AI | har kaam mein"},
+    {"id": "card",  "say": "Log sochte hain ye mushkil hai. Lekin sach ye hai, ke ye bohat aasaan hai.", "show": "IG card + aasaan pill"},
+    {"id": "list",  "say": "Bas teen cheezein seekhni hain. Sawal poochna. Kaam dena. Aur check karna.", "show": "glass list"},
+    {"id": "punch", "say": "Aur phir... aap khud kamaal kar sakte hain.", "show": "KAMAAL slam"},
+    {"id": "end",   "say": "", "dur": 3.2}
+  ]
+}

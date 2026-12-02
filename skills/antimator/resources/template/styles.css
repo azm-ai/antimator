@@ -1,0 +1,126 @@
+/* Antimator styles. Each theme only sets CSS variables, so every helper works in every style. */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{overflow:hidden;background:#000}
+#stage{position:absolute;left:0;top:0;overflow:hidden}
+
+/* ---------- THEMES ---------- */
+/* 1. navy (default): AE documentary reel, light + dark worlds, navy only */
+body.navy{
+  --l-bg:linear-gradient(180deg,#FAFAFC 0%,#EAECF9 55%,#DBDEF1 100%);
+  --d-bg:radial-gradient(ellipse at 50% 40%,#0D3B62 0%,#06121f 55%,#000 100%);
+  --l-ink:#1C3957; --d-ink:#FFFFFF; --accent:#163351; --accent-ink:#FFFFFF; --soft:#EEF1FA;
+  --glow:rgba(13,59,98,.55); --shape:#1C3957;
+  --f-head:'Playfair Display',serif; --f-sub:'Playfair Display',serif; --f-punch:'Inter',sans-serif; --f-body:'Poppins',sans-serif;
+  --head-w:700; --punch-w:900; --sub-style:italic; --grad:none;
+}
+/* 2. royal: cinematic dark teal + gold (Iqbal Day style) */
+body.royal{
+  --l-bg:radial-gradient(ellipse at 50% 42%,#1d4a4f 0%,#0f2629 45%,#06090a 100%);
+  --d-bg:radial-gradient(ellipse at 50% 42%,#14383c 0%,#0b1c1e 40%,#040607 80%);
+  --l-ink:#F4ECDC; --d-ink:#F4ECDC; --accent:#D9AD5B; --accent-ink:#0b0f10; --soft:rgba(217,173,91,.18);
+  --glow:rgba(217,173,91,.35); --shape:#D9AD5B;
+  --f-head:'Cinzel',serif; --f-sub:'Cormorant Garamond',serif; --f-punch:'Cinzel',serif; --f-body:'Inter',sans-serif;
+  --head-w:700; --punch-w:700; --sub-style:italic;
+  --grad:linear-gradient(180deg,#fff1c9 0%,#e6bd6a 45%,#a8772c 100%);
+}
+/* 3. mono: clean minimal white, black text, one red accent */
+body.mono{
+  --l-bg:#FFFFFF; --d-bg:#0E0E0E;
+  --l-ink:#111111; --d-ink:#FFFFFF; --accent:#E63946; --accent-ink:#FFFFFF; --soft:#EFEFEF;
+  --glow:rgba(230,57,70,.25); --shape:#111111;
+  --f-head:'Inter',sans-serif; --f-sub:'Inter',sans-serif; --f-punch:'Inter',sans-serif; --f-body:'Inter',sans-serif;
+  --head-w:900; --punch-w:900; --sub-style:normal; --grad:none;
+}
+/* 4. neon: dark tech, cyan + magenta */
+body.neon{
+  --l-bg:radial-gradient(ellipse at 50% 35%,#24124f 0%,#0B0620 60%,#05030f 100%);
+  --d-bg:radial-gradient(ellipse at 50% 60%,#0b2a3a 0%,#070417 60%,#020108 100%);
+  --l-ink:#EDEBFF; --d-ink:#EDEBFF; --accent:#22D3EE; --accent-ink:#05030f; --soft:rgba(34,211,238,.12);
+  --glow:rgba(244,114,182,.45); --shape:#F472B6;
+  --f-head:'Space Grotesk',sans-serif; --f-sub:'Space Grotesk',sans-serif; --f-punch:'Space Grotesk',sans-serif; --f-body:'Inter',sans-serif;
+  --head-w:700; --punch-w:700; --sub-style:normal;
+  --grad:linear-gradient(90deg,#22D3EE,#F472B6);
+}
+
+/* ---------- WORLDS ---------- */
+.world{position:absolute;inset:0}
+.world.light{background:var(--l-bg)}
+.world.dark{background:var(--d-bg)}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:0 90px;text-align:center;opacity:0}
+.scene.light{color:var(--l-ink)} .scene.dark{color:var(--d-ink)}
+.r169 .scene{padding:0 240px}
+
+/* ---------- TEXT ---------- */
+.w{display:inline-block;will-change:transform,opacity,filter}
+.head{font-family:var(--f-head);font-weight:var(--head-w);line-height:1.02;font-size:150px;position:relative}
+.head.g .w{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-family:var(--f-sub);font-style:var(--sub-style);font-size:58px;line-height:1.2;text-transform:none}
+.sub.caps{text-transform:uppercase;letter-spacing:.06em;font-size:48px}
+.punch{font-family:var(--f-punch);font-weight:var(--punch-w);font-size:200px;line-height:.95;letter-spacing:-.02em}
+.punch.g .w{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.body{font-family:var(--f-body);font-size:30px;line-height:1.5;max-width:780px;opacity:.85}
+.tiny{font-family:var(--f-body);font-size:22px;letter-spacing:.3em;text-transform:uppercase;opacity:.75}
+.mini{font-family:var(--f-head);font-size:52px;position:absolute}
+body:not(.mono):not(.neon) .grad-ok{}
+
+/* headline trick: small words tucked around a big word */
+.trick{position:relative;display:inline-block;padding:46px 40px}
+.trick .mini.tl{left:6px;top:-6px} .trick .mini.br{right:6px;bottom:-14px}
+.dash{position:absolute;inset:0;border:3px dashed currentColor;opacity:.55}
+.dash i{position:absolute;width:14px;height:14px;background:currentColor;opacity:.9}
+.dash i:nth-child(1){left:-8px;top:-8px}.dash i:nth-child(2){right:-8px;top:-8px}.dash i:nth-child(3){left:-8px;bottom:-8px}.dash i:nth-child(4){right:-8px;bottom:-8px}
+
+/* ---------- LABELS ---------- */
+.pill{font-family:var(--f-body);font-weight:800;font-size:44px;text-transform:uppercase;letter-spacing:.03em;padding:14px 38px;border-radius:999px;background:var(--accent);color:var(--accent-ink);border:3px solid rgba(255,255,255,.9);box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.mono .pill{border-radius:10px;border-color:transparent}
+.dlabel{font-family:var(--f-head);font-weight:var(--head-w);font-size:56px;text-transform:uppercase;letter-spacing:.06em;padding:12px 34px;border:3px dashed currentColor;position:relative}
+
+/* ---------- CARDS ---------- */
+.cardwrap{perspective:1400px}
+.card{width:620px;border-radius:30px;background:#fff;color:#111;box-shadow:0 40px 90px rgba(0,0,0,.45);overflow:hidden;text-align:left;font-family:var(--f-body)}
+.card .top{display:flex;align-items:center;gap:16px;padding:22px 26px;font-size:26px;font-weight:800}
+.card .av{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--shape));background-size:cover;background-position:center}
+.card .ph{width:100%;height:560px;background:#ccd;background-size:cover;background-position:center}
+.card .bot{padding:18px 26px 26px;font-size:24px}
+.card .icons{font-size:34px;letter-spacing:12px;margin-bottom:8px}
+.glass{width:820px;border-radius:34px;padding:34px;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.35);backdrop-filter:blur(18px);box-shadow:0 30px 80px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:18px}
+.scene.light .glass{background:rgba(255,255,255,.65);border-color:rgba(28,57,87,.18)}
+.cmt{display:flex;gap:18px;align-items:flex-start;text-align:left;background:rgba(255,255,255,.92);color:#111;border-radius:24px;padding:20px 24px;font-family:var(--f-body);font-size:26px;box-shadow:0 12px 30px rgba(0,0,0,.18)}
+.cmt b{display:block;font-size:24px} .cmt .av{width:54px;height:54px;border-radius:50%;flex:none;background:linear-gradient(135deg,var(--accent),var(--shape))}
+
+/* ---------- IMAGES ---------- */
+.cut{position:relative;display:flex;justify-content:center;align-items:flex-end}
+.cut .halo{position:absolute;left:50%;bottom:6%;width:78%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,var(--glow) 0%,transparent 70%)}
+.cut img{position:relative;max-height:760px;max-width:760px;object-fit:contain;filter:drop-shadow(0 30px 40px rgba(0,0,0,.35))}
+.scene.light .cut img.white{mix-blend-mode:multiply}
+.grid{position:absolute;inset:-40px;background-image:linear-gradient(var(--soft) 2px,transparent 2px),linear-gradient(90deg,var(--soft) 2px,transparent 2px);background-size:64px 64px;opacity:.9;z-index:-1}
+.photo{border:12px solid #f1ece0;box-shadow:0 30px 60px rgba(0,0,0,.45);overflow:hidden}
+.photo img,.photo video{display:block;width:100%;height:100%;object-fit:cover}
+.full{position:absolute;inset:0;overflow:hidden} .full img,.full video{width:100%;height:100%;object-fit:cover}
+.scrim{position:absolute;left:0;right:0;bottom:0;height:60%;background:linear-gradient(180deg,transparent,rgba(0,0,0,.75))}
+
+/* ---------- CURSOR ---------- */
+.cursor{position:absolute;width:64px;height:64px;z-index:50;left:0;top:0}
+.ripple{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:4px solid var(--accent);opacity:0;z-index:49}
+
+/* ---------- CHROME + BACKGROUND ---------- */
+.chrome{position:absolute;inset:0;pointer-events:none;z-index:40;font-family:var(--f-body);color:var(--ch,#1C3957)}
+.side{position:absolute;top:50%;font-size:20px;letter-spacing:.25em;text-transform:uppercase;white-space:nowrap;opacity:.5}
+.side.l{left:38px;transform:translate(-50%,-50%) rotate(-90deg);transform-origin:center}
+.side.r{right:38px;transform:translate(50%,-50%) rotate(90deg)}
+.brk{position:absolute;width:56px;height:56px;border:3px solid currentColor;opacity:.35}
+.brk.a{left:70px;top:230px;border-right:0;border-bottom:0}.brk.b{right:70px;top:230px;border-left:0;border-bottom:0}
+.brk.c{left:70px;bottom:400px;border-right:0;border-top:0}.brk.d{right:70px;bottom:400px;border-left:0;border-top:0}
+.r169 .brk.a,.r169 .brk.b{top:70px}.r169 .brk.c,.r169 .brk.d{bottom:70px}
+.handle{position:absolute;left:70px;top:120px;font-size:24px;font-weight:800;letter-spacing:.04em;opacity:.6}
+.r169 .handle{top:40px;left:110px}
+.bgfx{position:absolute;inset:0;z-index:1;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);background:radial-gradient(circle,var(--shape) 0%,transparent 70%)}
+.ring{position:absolute;border-radius:50%;border:26px solid var(--shape);filter:blur(6px)}
+.frond{position:absolute;filter:blur(5px)}
+.grain{position:absolute;inset:0;z-index:45;pointer-events:none;mix-blend-mode:overlay}
+.dust{position:absolute;border-radius:50%;background:#fff;z-index:44}
+.vig{position:absolute;inset:0;z-index:43;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.45) 100%)}
+.flash{position:absolute;inset:0;z-index:46;background:#fff;opacity:0;mix-blend-mode:screen}
+/* 16:9 sizing */
+.r169 .card{width:520px}.r169 .card .ph{height:300px}.r169 .cut img{max-height:620px}.r169 .head{font-size:130px}.r169 .punch{font-size:170px}.r169 .glass{width:900px}

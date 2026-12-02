@@ -1,0 +1,18 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "antimator",
+  "displayName": "Antimator",
+  "version": "1.0.0",
+  "description": "Make After Effects-style motion graphics reels and explainers with kinetic text, 3D cards, SFX and a Gemini AI voice-over, rendered on your PC.",
+  "logo": "assets/logo.svg",
+  "author": {"name": "Mian Muhammad Azam Ayaz", "email": "azamwithai@gmail.com", "url": "https://github.com/azm-ai"},
+  "homepage": "https://github.com/azm-ai/antimator",
+  "repository": "https://github.com/azm-ai/antimator",
+  "license": "MIT",
+  "keywords": ["motion graphics", "video", "reels", "after effects", "gsap", "voice-over", "urdu", "education"],
+  "suggestedPrompts": [
+    "/antimator AI ke fayde par 30 second ki reel banao",
+    "Make a motion graphics explainer about how ChatGPT works",
+    "Iqbal Day par Cinematic Gold style mein ek tribute reel banao"
+  ]
+}
